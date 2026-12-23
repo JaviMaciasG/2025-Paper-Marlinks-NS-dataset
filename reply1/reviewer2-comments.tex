@@ -1,0 +1,31 @@
+\Needspace{10\baselineskip}
+\section{Responses to reviewer 2}
+\label{sec:responses-reviewer2}
+\reviewercomment{The paper presents a dataset curated for the development and validation of machine learning (ML) methods for vessel detection and vessel-to-cable distance estimation using submarine distributed acoustic sensing (DAS) data. The availability of such a publicly accessible dataset is a long-awaited and welcome contribution to the research community. The data curation methodology is clearly described and well suited to the intended applications of the dataset.}
+\response{TODO: Acknowledge the assessment and summarize the revisions.}
+\begin{enumerate}
+\Needspace{5\baselineskip}
+\item \reviewercomment{The dataset primarily supports the work presented in [22] and, as such, provides the features employed in that study. Although additional features may be derived through temporal or spatial transformations, the dataset has certain inherent limitations that I encourage the authors to explicitly acknowledge and discuss:}
+\response{TODO: Add the response and revised manuscript location.}
+\begin{enumerate}[label=\alph*)]
+\item \reviewercomment{Marine ambient noise in the frequency range below 100 Hz constitutes a considerable limiting factor for acoustic vessel detection. On the other hand, a substantial amount of acoustically relevant information associated with vessels is present at frequencies well above 100 Hz. Higher-order harmonics, for example, may provide valuable information for vessel characterization. Although the authors justify the selected frequency range based on the spatial aliasing limitations of the current cable–interrogator configuration, the temporal Nyquist frequency exceeds 1.5 kHz. Spatial aliasing does not necessarily preclude the exploitation of higher-frequency information for vessel detection and characterization. It would therefore be beneficial to discuss the implications of excluding the higher-frequency bands, particularly with respect to potential applications of the dataset beyond those demonstrated in [22].}
+\response{TODO: Add the response and revised manuscript location.}
+\item \reviewercomment{Figure 5 would benefit from the inclusion of a representative spectrogram of ambient noise under no-vessel conditions. This would provide a reference for comparison with vessel-related acoustic signatures and help clarify the origin and persistence of the narrowband disturbances at approximately 49–50 Hz. In addition to the possible electrical and mechanical sources mentioned by the authors, distant shipping activity should also be considered as a potential contributing factor, particularly given the apparent increase in the intensity of these disturbances with the number of vessels.}
+\response{TODO: Add the response and revised manuscript location.}
+\item \reviewercomment{While the released spectral-energy features are well suited to the two ML tasks considered in the manuscript, the omission of phase information limits the applicability of the dataset to alternative array signal processing methods, such as coherent beamforming and frequency–wavenumber analysis. Given the inherent spatial characteristics of DAS measurements, I recommend explicitly discussing this limitation in the Usage Notes section.}
+\response{TODO: Add the response and revised manuscript location.}
+\end{enumerate}
+\Needspace{5\baselineskip}
+\item \reviewercomment{While the authors acknowledge the positional uncertainty associated with AIS interpolation, another source of labeling uncertainty is the potential presence of vessels that do not transmit AIS information. Such vessels may generate detectable acoustic signatures while the corresponding samples are labeled as having no nearby vessels. This limitation is particularly relevant in the context of submarine cable protection, where non-cooperative vessels may be of particular interest. I recommend explicitly addressing this issue and its potential implications for the reliability of the ground-truth labels and the evaluation of vessel detection algorithms.}
+\response{TODO: Add the response and revised manuscript location.}
+\Needspace{5\baselineskip}
+\item \reviewercomment{In the right-hand panel of Figure 7, the reported percentages sum to 100.2\%. Although this is presumably due to rounding, I recommend adjusting the numerical presentation to avoid this apparent inconsistency.}
+\response{TODO: Add the response and revised manuscript location.}
+\Needspace{5\baselineskip}
+\item \reviewercomment{Subsection 4.4 (Baseline Validation Results) reports results previously presented in [22]. While baseline performance metrics are valuable for prospective users of the dataset, I recommend substantially shortening this subsection to avoid unnecessary duplication of previously published material. A concise summary or a baseline performance table, accompanied by a reference to [22] for the detailed methodology and evaluation, should be sufficient.}
+\response{TODO: Add the response and revised manuscript location.}
+\Needspace{5\baselineskip}
+\item \reviewercomment{A minor editorial comment: the attribution statement at the top of page 5, “(reproduced from [22], Fig. 1, under the Creative Commons Attribution 4.0 International License),” is redundant and may be removed, as the same attribution is already provided in the caption of Figure 1.}
+\response{TODO: Add the response and revised manuscript location.}
+\end{enumerate}
+\reviewercomment{Overall, I consider the dataset a valuable contribution to the research community. Addressing the above comments would improve the clarity of the manuscript, provide a more comprehensive account of the dataset's capabilities and limitations, and assist prospective users in assessing its suitability for applications beyond those originally considered by the authors.}

@@ -1,0 +1,16 @@
+.PHONY: all clean
+
+TEX = paper-submission.tex
+PDF = paper-submission.pdf
+PDFLATEX = pdflatex
+PDFLATEX_FLAGS = -interaction=nonstopmode -file-line-error
+
+all: $(PDF)
+
+$(PDF): $(TEX)
+	$(PDFLATEX) $(PDFLATEX_FLAGS) $(TEX)
+	$(PDFLATEX) $(PDFLATEX_FLAGS) $(TEX)
+
+clean:
+	rm -f paper-submission.aux paper-submission.log paper-submission.out \
+	      paper-submission.pdf paper-submission.synctex.gz

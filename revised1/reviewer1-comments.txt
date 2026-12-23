@@ -1,0 +1,31 @@
+Reviewer 1
+
+Summary: The manuscript entitled “A distributed acoustic sensing dataset for vessel detection and localization in submarine cable protection” presents a DAS dataset with associated metadata, including AIS vessel tracks and local environmental measurements. Such a dataset is timely given recent incidents of damage to subsea infrastructure, which the authors also point to. The manuscript is well written, the technical validation is convincing, and with a few additions it should contain the information other researchers need to use the dataset efficiently. Moreover, the dataset deposited on Zenodo is well documented and contains the files described in the manuscript. I ran the scripts provided online, and they reproduce the basic size values in the manuscript. I have some minor suggestions, outlined below, that I think will help clarify and complete some of the sections. I recommend acceptance after minor revision.
+
+Comments:
+1. There are other papers, with datasets, that might be worth referring too (they are somewhat smaller than the datasets in Tabel 1):
+a. Tracking ships with submarine cables: Unsupervised arrival time detection and event localization using distributed acoustic sensing, 2026, Thiem, Vaupel, Wienecke, Eidsvik, Taweesintananon, Landrø, DOI: https://doi.org/10.1121/10.0043844
+b. Monitoring vessel movement above critical offshore infrastructure using distributed acoustic sensing, 2026, Buisman, Thiem, DOI: https://doi.org/10.1121/10.0043868
+c. Detecting silent whales using seabed fiber optic cables, 2026, Rørstadbotnen, Landrø, DOI: https://doi.org/10.1073/pnas.2603077123
+
+2. Page 2 second paragraph starts with ‘It’, please be more specific. I assume the authors are still referring to DAShip?
+
+3. Why is the preprocessing of the acoustic signal excluded from the figure? There should be a reference to where it is described, either in the figure itself or in the figure caption.
+
+4. In section 2.1, it is stated that: ‘The interrogator is located off-shore and employs…” this does not agree with Fig. 2, is it off-shore or on-shore?
+
+5. What spatial sampling has been used? I cannot find it in the manuscript, but in the description of the dataset online it says that it is equal to the gauge length (10.24 m). This should also be stated in the manuscript.
+
+6. The text above section 2.2 is duplicate from that in Fig. 2 and can be removed.
+
+7. The order of the figures should align with the text. Fig. 1 and 2 is in order, but then Fig. 3 and 4 are skipped and Fig . 5 and 6 are referred to next (in section 2.2). Please fix the order.
+
+8. In Section 2.4 it is stated: “In our dataset, each DAS sensing position along the selected cable segment was assigned precise coordinates provided by the data owner, which resulted in a complete set of geospatial attributes (longitude, latitude, depth) for all the DAS channels, which provides a fundamental reference in our geographically-informed ML tasks using the Marlinks-NS DAS dataset.”
+Do the authors have (lon, lat, depth) information with the same resolution as the DAS data, i.e., a resolution like the spatial sampling of 10 m? Or is the geospatial data interpolated in the same way as the AIS data with similar uncertainties? The last sentence seems to suggest that these have been interpolated. Please comment on the associated uncertainty in the channel locations if this is the case.
+
+9. In Figure 4, can the authors state what the minimum distance refers to? I assume it is minimum distance from ships to the fiber cable?
+
+10. It is not clear to me why 100 logarithmically spaced band-energy features should be used? Can the author elaborate on this?
+
+11. Write the meaning of ‘noaa’ and ‘sg’ in Figure 8 caption.
+

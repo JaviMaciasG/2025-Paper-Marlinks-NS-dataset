@@ -1,0 +1,51 @@
+Dear Dr Macias-Guarasa,
+
+Your manuscript, "A Distributed Acoustic Sensing Dataset for Vessel Detection and Localization in Submarine Cable Protection", has now been assessed.
+
+We invite you to revise your paper, carefully addressing the comments from the reviewers and the editor. Please ensure the results are accurately reported, any overstated conclusions are rewritten and the limitations of the work fully explained. When your revision is ready, please submit the updated manuscript and a point-by-point response. This will help us move to a swift decision.
+
+We recommend submitting all revisions within the mentioned deadline.
+
+If you need more time, please contact us and include your submission ID.
+
+Kind regards,
+
+Alireza Foroozani
+Editor
+Scientific Data
+
+
+SPECIFIC EDITOR COMMENTS THAT REQUIRE ACTION
+
+These are specific editorial or data checks for your paper that all require a written response in the “response to comments” file to pass peer review. Please make sure all comments have an answer:
+
+* Please use sentence case for the manuscript title.
+
+* Please remove the section numbering.
+
+* I appreciate there is some overlap with the Data Records and the Data Availability statement; the Data Availability statement will be added at the end of the manuscript from the text you input into the manuscript submission system. It may be a single sentence and a series of links leading to the repositories. Please ensure you use the data citation in the Data Records, but not the Data Availability (it won't be properly typeset as it is effectively metadata). You may embed links in ()s. Please ensure the statement inputted to the manuscript submission system matches what is in the manuscript text.
+
+
+GENERAL COMMENTS
+
+These are general notes communicated for all manuscripts. Please make sure you read and comply with these guidelines for revised manuscripts https://www.nature.com/sdata/submission-guidelines#sec-6, and supply these key files. A response to these comments is not required:
+
+- One, clean (unhighlighted, no tracked changes) copy of your main article file in a machine-readable format (.docx or .tex only - no pdfs – LaTeX users please see https://www.nature.com/sdata/submission-guidelines#latex)
+
+- [Optional] If you wish to share a tracked change, or other highlighted version of the paper, to help peer review please share this as a related manuscript file. This is optional and may not be needed if the changes can be easily explained in word
+
+- All figure images, one file per figure. If you are using figure panels (a,b,c, etc) please merge the individual panels into a single file. E.g. if you have 5 figures there should be 5 files.
+
+- Supplementary information document, if relevant, as a pdf only. If this is shorter than the main paper, we strongly advise you not to use one and simply merge the content into the main paper (e.g. Methods, Validation, references).
+
+- Any oversize tables larger than 1 A4 page need to be submitted as Supplementary Tables (in xlsx format or csv). Please do not use this for small tables that can be fit into the main paper, or very large data tables that should be placed in a data repository instead
+
+- IMPORTANT. Please upload a single “response to comments” file, containing a written response to all comments in the sections below (Editor and Reviewer comment). This is required even for short or obvious answers to help us make sure all issues have been dealt with. If there are any answers missing from this it may result in extra rounds of revision. Responses to points in this section (General Comments) do not need an answer.
+
+- For Data Descriptors, or and Articles sharing external files or data, please ensure all datasets are live and not under embargo (see this policy https://www.nature.com/sdata/policies/data-policies#publication) AND that materials are formally cited (see https://www.nature.com/sdata/submission-guidelines#data_citations)
+
+
+Support contact: scientificdata@nature.com
+
+Submission ID: 61496a13-f041-4d29-8a1e-0df321208b03
+
