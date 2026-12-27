@@ -125,6 +125,8 @@ Unlike radar or satellite-based systems, DAS provides continuous, real-time cove
 Publicly available datasets enabling the development of data-driven algorithms for DAS-based vessel detection are scarce. Existing data resources are often limited in scale, or lack properly labeled metadata that allow research in Artificial Intelligence/Machine Learning (AI/ML) strategies. This data scarcity is particularly severe in specialized environments like submarine cables. Initiatives such as PubDAS~\cite{pubDAS2023} (the first large-scale open-source repository for DAS data) have allowed accelerated research by providing multiple experiment datasets for benchmarking and algorithm development. However, the number of publicly available resources in submarine environments is very limited. Some relevant examples in this scenario are:
 \begin{itemize}
   \item The DAShip dataset, by Huang et al.~\cite{Huang2025DAShip} (available at \cite{DAShip2025}).
+  \item The Trondheim DAS dataset, by Thiem et al.~\cite{Thiem2026Tracking} (available at~\cite{Thiem2026Data}).
+  \item The Svalbard DAS dataset, by R{\o}rstadbotnen and Landr{\o}~\cite{Rorstadbotnen2026Whales} (available at~\cite{Rorstadbotnen2026Data}).
   \item The MARS DAS experiment dataset by Cheng et al.~\cite{cheng2021utilizing} (available at~\cite{cheng2020mbari_das_data} with a \href{https://github.com/njlindsey/Photonic-seismology-in-Monterey-Bay-Dark-fiber1DAS-illuminates-offshore-faults-and-coastal-ocean}{repository at GitHub}).
   \item The MEUST DAS dataset by Sladen et al.~\cite{sladen2019distributed} (available at~\cite{sladen2019meust_km3net_das}).
   \item The HCMR+NESTOR+MEUST DAS datasets by Lior et al.~\cite{lior2021detection} (available at~\cite{lior2021detection_dataset}).
@@ -139,7 +141,7 @@ Publicly available datasets enabling the development of data-driven algorithms f
 \footnotesize
 \setlength{\tabcolsep}{3pt}     % compacto
 \renewcommand{\arraystretch}{1.15}
-\caption{Summary of publicly released DAS datasets cited in this work, including application domain, fiber length, dataset size, sampling frequency, gauge length and annotation availability.}
+\caption{Summary of publicly released DAS datasets cited in this work, including application domain, fiber length, dataset size, sampling frequency, gauge length and annotation availability. The Svalbard sampling frequencies refer to the resampled signals used in the analysis.}
 \label{tab:das_datasets}
 \begin{tabularx}{\linewidth}{
   >{\RaggedRight\arraybackslash}p{2.8cm}
@@ -162,6 +164,20 @@ Wake ship detection and vessel speed/angle classification &
 55875 ship passing events above the cable &
 10\,Hz GL=4\,m&
 Annotated using AIS guidance (for the three binary classification tasks)\\
+  \hline
+Trondheim DAS Dataset~\cite{Thiem2026Tracking,Buisman2026Monitoring,Thiem2026Data} &
+Ship detection and localization &
+21.4\,km &
+47\,min 39\,s (63.5\,GB) &
+$\sim$2.27\,kHz GL=4.08\,m &
+AIS tracks used for validation of two of the three vessels studied\\
+\hline
+Svalbard~\cite{Rorstadbotnen2026Whales,Rorstadbotnen2026Data} &
+Hydrodynamic signatures of ships and whales &
+Selected sections, typically 5--10\,km &
+2.8\,GB (4 vessels and whale recordings) &
+100\,Hz (ships), 156\,Hz (whales), GL typically 8.16\,m &
+Raw and projected AIS data for the four vessels studied\\
 \hline
 MARS DAS experiment~\cite{cheng2021utilizing,cheng2020mbari_das_data} &
 Ocean dynamics \& subsurface characterization &
@@ -216,9 +232,12 @@ Provide labels for wind speed and tidal data \\
 \end{tabularx}
 \end{table*}
 
-Table~\ref{tab:das_datasets} shows the relevant characteristics of each of them. Except for DAShip, all these datasets are oriented to applications in the seismic and ocean monitoring domain without explicit labeling information that can support experimental work in vessel detection and localization. DAShip is a large-scale, annotated dataset collected for the specific purpose of marine vessel detection. It comprises 55,875 ship-related event segments, captured on a submarine fiber-optic cable, $8.5\,km$ long, with a maximum depth of $13\,m$ along the cable deployment (according to GEBCO bathymetry information~\cite{gebco2024}).
+Table~\ref{tab:das_datasets} shows the relevant characteristics of each of them. Most  are oriented towards seismic and oceanographic applications and/or lack explicit labeling information that can support experimental work in vessel detection and localization.
 
-It is oriented towards detecting vessel passages directly above the fiber-optic cable by applying image-classification algorithms to vessel-wake signatures. This formulation is less suited to early-warning cable-protection scenarios, in which vessels should ideally be detected well before reaching the cable. Another limitation is that the data have been downsampled to $10\,Hz$, which has two main issues: first, this reduced bandwidth limits the possibility of exploiting the higher frequency components known to be significant in vessel acoustic signatures~\cite{Rivet_2021,Thiem_2023}; and second, it will be more affected by low-frequency noise from temperature drift and the effect of sea waves and marine currents.
+Among the datasets supporting vessel monitoring, DAShip is particularly relevant to our work, as it provides a large-scale annotated dataset collected for the specific purpose of supervised machine learning in marine vessel detection. It comprises 55,875 ship-related event segments, captured on a submarine fiber-optic cable, $8.5\,km$ long, with a maximum depth of $13\,m$ along the cable deployment (according to GEBCO bathymetry information~\cite{gebco2024}).
+
+It is oriented towards detecting vessel passages directly above the fiber-optic cable by applying image-classification algorithms to vessel-wake signatures. This formulation is less suited to early-warning cable-protection scenarios, in which vessels should ideally be detected well before reaching the cable. Another limitation is that the data have been downsampled to $10\,Hz$, which has two main issues: first, although low-frequency hydrodynamic signatures can be exploited for vessel detection and speed
+estimation~\cite{Buisman2026Monitoring,Rorstadbotnen2026Whales}, this reduced bandwidth limits the possibility of exploiting higher frequency components known to be significant in vessel acoustic signatures~\cite{Rivet_2021,Thiem_2023,Thiem2026Tracking}; and second, it will be more affected by low-frequency noise from temperature drift and the effect of sea waves and marine currents.
 
 We can mention other properly labeled recent datasets which address event classification tasks, but in terrestrial domains, such as that by Tomasov et al.~\cite{tomasov2025comprehensive} that presented a fully labeled DAS dataset, including band-limited feature vectors. The fiber was $1{,}663\,m$ long, and was buried $1\,m$ below the surface around a rectangular area on an university campus. The selected events included walking, running, longboarding, and driving, as well as potential security-related events like fence climbing, fiber manipulation, and opening/closing of manholes.
 
