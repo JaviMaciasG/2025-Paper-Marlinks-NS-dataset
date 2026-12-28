@@ -78,12 +78,14 @@ Fig.~2.}
 
         \response{The reviewer's interpretation is correct, thank you for pointing out this possible misunderstanding. We have changed the vertical axis label in Fig.~4 from ``Distance (m)'' to ``Minimum vessel-to-cable distance (m)'', as well as the corresponding text in Section~2.5, to explicitly state that the quantity represented is the minimum vessel-to-cable distance.}
 
-          \response{TODO: Add the response and revised manuscript location.}
+
         \Needspace{5\baselineskip}
 
   \item \reviewercomment{It is not clear to me why 100 logarithmically spaced band-energy features should be used? Can the author elaborate on this?}
 
-        \response{TODO: Add the response and revised manuscript location.}
+        \response{We thank the reviewer for this comment. We have expanded the explanation in Section~2.6 to clarify the rationale behind both the logarithmic spacing and the number of retained frequency bands. Logarithmic spacing provides finer spectral detail at lower frequencies, while the choice of 100 bands represents a practical compromise between spectral detail and feature dimensionality. In particular, the narrowest band has a width close to the FFT-bin spacing, while the resulting feature vector reduces the dimensionality of the original spectral representation by approximately one order of magnitude. We do not claim that 100 bands constitute an optimal configuration.}
+
+
         \Needspace{5\baselineskip}
 
   \item \reviewercomment{Write the meaning of ‘noaa’ and ‘sg’ in Figure 8 caption.}
