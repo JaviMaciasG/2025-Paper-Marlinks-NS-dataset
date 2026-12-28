@@ -4,7 +4,7 @@
 
 \reviewercomment{The paper presents a dataset curated for the development and validation of machine learning (ML) methods for vessel detection and vessel-to-cable distance estimation using submarine distributed acoustic sensing (DAS) data. The availability of such a publicly accessible dataset is a long-awaited and welcome contribution to the research community. The data curation methodology is clearly described and well suited to the intended applications of the dataset.}
 
-\response{TODO: Acknowledge the assessment and summarize the revisions.}
+\response{We thank the reviewer for the positive assessment of our work and for recognizing the relevance of the dataset to the research community. We appreciate the constructive suggestions, which have helped us clarify the capabilities and limitations of the released dataset and improve the manuscript.}
 
 \begin{enumerate}
   \Needspace{5\baselineskip}
@@ -17,7 +17,7 @@
 
     \item \reviewercomment{Marine ambient noise in the frequency range below 100 Hz constitutes a considerable limiting factor for acoustic vessel detection. On the other hand, a substantial amount of acoustically relevant information associated with vessels is present at frequencies well above 100 Hz. Higher-order harmonics, for example, may provide valuable information for vessel characterization. Although the authors justify the selected frequency range based on the spatial aliasing limitations of the current cable–interrogator configuration, the temporal Nyquist frequency exceeds 1.5 kHz. Spatial aliasing does not necessarily preclude the exploitation of higher-frequency information for vessel detection and characterization. It would therefore be beneficial to discuss the implications of excluding the higher-frequency bands, particularly with respect to potential applications of the dataset beyond those demonstrated in [22].}
 
-    \response{TODO: Add the response and revised manuscript location.}
+    \response{We agree with the reviewer that spatial aliasing does not preclude the exploitation of higher-frequency components measured at individual DAS channels. We have expanded the existing discussion in Section~2.6 to explicitly distinguish the spatial-aliasing limit from the temporal Nyquist frequency and further clarify the rationale behind the selected upper frequency limit. We have also expanded the ``Usage Notes'' section to discuss the potential influence of marine ambient noise and the limitations arising from the exclusion of higher-frequency components, including higher-order harmonics that may be useful for vessel characterization and classification.}
 
     \item \reviewercomment{Figure 5 would benefit from the inclusion of a representative spectrogram of ambient noise under no-vessel conditions. This would provide a reference for comparison with vessel-related acoustic signatures and help clarify the origin and persistence of the narrowband disturbances at approximately 49–50 Hz. In addition to the possible electrical and mechanical sources mentioned by the authors, distant shipping activity should also be considered as a potential contributing factor, particularly given the apparent increase in the intensity of these disturbances with the number of vessels.}
 
