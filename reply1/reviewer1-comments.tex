@@ -62,9 +62,11 @@ Fig.~2.}
 
         \Needspace{5\baselineskip}
 
+
   \item \reviewercomment{The order of the figures should align with the text. Fig. 1 and 2 is in order, but then Fig. 3 and 4 are skipped and Fig . 5 and 6 are referred to next (in section 2.2). Please fix the order.}
 
-        \response{TODO: Add the response and revised manuscript location.}
+        \response{We thank the reviewer for pointing out this issue. The original order arose because Figs.~5 and~6 illustrate both the strain signals obtained after DAS preprocessing and the results of subsequent spectral analysis and feature extraction. Consequently, their first two panels were initially referenced in Section~2.2, where DAS preprocessing is described. We have replaced these figure references with a forward reference to Section~2.6 (Feature Extraction), where both figures are now introduced, ensuring that all figures are referenced in numerical order throughout the manuscript.}
+
         \Needspace{5\baselineskip}
 
   \item \reviewercomment{In Section 2.4 it is stated: “In our dataset, each DAS sensing position along the selected cable segment was assigned precise coordinates provided by the data owner, which resulted in a complete set of geospatial attributes (longitude, latitude, depth) for all the DAS channels, which provides a fundamental reference in our geographically-informed ML tasks using the Marlinks-NS DAS dataset.” Do the authors have (lon, lat, depth) information with the same resolution as the DAS data, i.e., a resolution like the spatial sampling of 10 m? Or is the geospatial data interpolated in the same way as the AIS data with similar uncertainties? The last sentence seems to suggest that these have been interpolated. Please comment on the associated uncertainty in the channel locations if this is the case.}
