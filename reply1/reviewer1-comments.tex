@@ -69,14 +69,16 @@ Fig.~2.}
 
         \Needspace{5\baselineskip}
 
-  \item \reviewercomment{In Section 2.4 it is stated: “In our dataset, each DAS sensing position along the selected cable segment was assigned precise coordinates provided by the data owner, which resulted in a complete set of geospatial attributes (longitude, latitude, depth) for all the DAS channels, which provides a fundamental reference in our geographically-informed ML tasks using the Marlinks-NS DAS dataset.” Do the authors have (lon, lat, depth) information with the same resolution as the DAS data, i.e., a resolution like the spatial sampling of 10 m? Or is the geospatial data interpolated in the same way as the AIS data with similar uncertainties? The last sentence seems to suggest that these have been interpolated. Please comment on the associated uncertainty in the channel locations if this is the case.}
+  \item \reviewercomment{In Section 2.4 it is stated: ``In our dataset, each DAS sensing position along the selected cable segment was assigned precise coordinates provided by the data owner, which resulted in a complete set of geospatial attributes (longitude, latitude, depth) for all the DAS channels, which provides a fundamental reference in our geographically-informed ML tasks using the Marlinks-NS DAS dataset.'' Do the authors have (lon, lat, depth) information with the same resolution as the DAS data, i.e., a resolution like the spatial sampling of 10 m? Or is the geospatial data interpolated in the same way as the AIS data with similar uncertainties? The last sentence seems to suggest that these have been interpolated. Please comment on the associated uncertainty in the channel locations if this is the case.}
 
         \response{TODO: Add the response and revised manuscript location.}
         \Needspace{5\baselineskip}
 
   \item \reviewercomment{In Figure 4, can the authors state what the minimum distance refers to? I assume it is minimum distance from ships to the fiber cable?}
 
-        \response{TODO: Add the response and revised manuscript location.}
+        \response{The reviewer's interpretation is correct, thank you for pointing out this possible misunderstanding. We have changed the vertical axis label in Fig.~4 from ``Distance (m)'' to ``Minimum vessel-to-cable distance (m)'', as well as the corresponding text in Section~2.5, to explicitly state that the quantity represented is the minimum vessel-to-cable distance.}
+
+          \response{TODO: Add the response and revised manuscript location.}
         \Needspace{5\baselineskip}
 
   \item \reviewercomment{It is not clear to me why 100 logarithmically spaced band-energy features should be used? Can the author elaborate on this?}
