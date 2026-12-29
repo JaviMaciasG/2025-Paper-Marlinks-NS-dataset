@@ -561,14 +561,11 @@ This analysis is intended to characterize the environmental diversity of the rel
 \subsection{Baseline Validation Results}
 \label{sec:results}
 
-The evaluation metrics used depended on the ML task:
+For the vessel detection task, performance was evaluated using accuracy, and global and class-wise $F_1$ scores. Classes 0 and 1 correspond to the presence and absence, respectively, of AIS-reported vessels within $1{,}000\,m$ of the cable.
 
-\begin{itemize}
-  \item For the classification task (vessel detection): Accuracy, and global and class-wise $F_1$ scores, allowing performance for both proximity classes to be examined in the presence of class imbalance, with higher values meaning better performance. In our evaluation results (see Table~\ref{tab:performance}), class 0 and class 1 cases refer to vessels closer or further than the distance threshold, respectively. %The higher the accuracy, and the global and class-wise $F_1$ scores, the better the performance.
-  \item For the regression task (vessel-to-cable distance estimation): Global Mean Absolute Error (MAE), which is computed considering all the available vessels in the dataset, and the below-$1{,}000\,m$ MAE, computed only for samples whose vessel-to-cable distance is below $1{,}000\,m$, to characterize estimation error in the proximity range most relevant to cable monitoring. Lower values indicate smaller estimation errors.
-\end{itemize}
+For the distance estimation task, the mean absolute error (MAE) was computed for all samples and for those with vessel-to-cable distances below $1{,}000\,m$, the proximity range most relevant to cable monitoring.
 
-Table~\ref{tab:performance} shows the performance metrics corresponding to $N_C \in \lbrace 10, 50, 250 \rbrace$ channels. To summarize, the classifier achieved a global $F_1$-score of $89.43\%$ when averaging all $250$ channels, with class-wise $F_1$-scores of $83.10\%$ for the vessel-nearby class and $92.47\%$ for the no-vessel-nearby class. For distance estimation, the corresponding global MAE was $829.90\,m$, while the MAE evaluated for samples below $1,000\,m$ was $171.01\,m$. Performance improved consistently as the number of spatial channels used for averaging increased.
+Table~\ref{tab:performance} summarizes the XGBoost baseline results for different numbers of spatially averaged DAS channels. Performance improved consistently as the number of channels increased. Averaging all $250$ channels yielded a global $F_1$-score of $89.43\%$, a global MAE of $829.90\,m$ and a below-$1{,}000\,m$ MAE of $171.01\,m$.
 
 \begin{table}[htbp]
   \caption{Performance metrics for the vessel detection and distance estimation tasks under different spatial contexts (\textrm{\# channels} refers to the number of channels considered for averaging).}
@@ -583,7 +580,7 @@ Table~\ref{tab:performance} shows the performance metrics corresponding to $N_C 
   \end{tabular}
 \end{table}
 
-The baseline results show that models trained on the released feature representation can discriminate the defined vessel-proximity classes and estimate vessel-to-cable distance under the reported evaluation protocol. These results provide an application-based validation of the information retained in the processed dataset. Additional experimental analyses using this dataset are reported in~\cite{RamirezTorres2026VesselDAS}.
+The baseline results show that models trained on the released feature representation can discriminate the defined vessel-proximity classes and estimate vessel-to-cable distance under the reported evaluation protocol. These results provide an application-based validation of the information retained in the processed dataset. A detailed description of the methodology and experimental evaluation is provided in~\cite{RamirezTorres2026VesselDAS}.
 
 
 \section{Usage Notes}
