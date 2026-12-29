@@ -436,6 +436,7 @@ Time synchronization between the DAS signals and the interpolated AIS informatio
 
 The closest distance continuous variable supports regression tasks directly as \texttt{Vessel distance labels}, or can be converted into \texttt{vessel detection labels} for the classification task, by simply applying user-defined distance thresholds.
 
+An additional source of labeling uncertainty arises from the potential presence of vessels that do not transmit AIS information. Such vessels may generate detectable acoustic signatures while remaining unaccounted for in the AIS-derived labels. Consequently, the minimum vessel-to-cable distance may be overestimated, and correct detections of these vessels may be incorrectly penalized as false alarms. This limitation is particularly relevant to submarine cable protection, where the detection of non-cooperative vessels is of special interest. Since no independent source of vessel positioning information was available, the extent of this uncertainty and its impact on the reported performance could not be quantified.
 
 \section{Data Records}
 \label{sec:data records}
@@ -449,7 +450,7 @@ The dataset and its accompanying resources are publicly available on Zenodo~\cit
     \item \textbf{{$N_{bands}=100$}}: number of energy-band features per channel.
   \end{itemize}
 
-  \item \texttt{y}: A 1D NumPy array of shape {($N_{windows}$)} containing the distance (in meters) to the closest vessel during each 10-second window. This continuous variable supports regression tasks directly, or can be converted into classification labels by simply applying user-defined distance thresholds.
+  \item \texttt{y}: A 1D NumPy array of shape {($N_{windows}$)} containing the distance (in meters) to the closest AIS-reported vessel during each 10-second window. This continuous variable supports regression tasks directly, or can be converted into classification labels by simply applying user-defined distance thresholds.
 
   \item \texttt{datetimes}: An array of strings in the \texttt{HDF5} file that records the UTC timestamp (formatted as \texttt{\%Y-\%m-\%d \%H:\%M:\%S\%z} following Python’s \texttt{strftime} format-code conventions) corresponding to each 10-second window, with shape {($N_{windows}$)}.
 
