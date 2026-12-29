@@ -150,6 +150,44 @@ def configure_matplotlib(
     )
 
 
+def _percentage_tenths(counts: np.ndarray) -> np.ndarray:
+    """Round bar labels to 1,000 tenths, keeping equal counts together when possible."""
+    if not np.all(np.isfinite(counts) & (counts >= 0) & (counts == np.floor(counts))):
+        raise ValueError("Recurrence counts must be nonnegative integers.")
+    total = sum(map(int, counts))
+    if not total:
+        return np.zeros(len(counts), dtype=int)
+
+    base, rem = np.divmod(counts.astype(np.int64) * 1000, total)
+    needed = 1000 - int(base.sum())
+    # Group equal counts. For each possible number of extra tenths, keep the
+    # choice changing the fewest ordinary labels, then the least absolute error.
+    # Costs are relative to rounding each group down, in integer arithmetic.
+    best = {0: (0, 0, ())}
+    for count in np.unique(counts):
+        group = np.flatnonzero(counts == count)
+        size = len(group)
+        r = int(rem[group[0]])
+        if r == 0:
+            continue
+        for used, (changes, error, indices) in list(best.items()):
+            k = used + size
+            if k > needed:
+                continue
+            option = (changes + size * int(np.sign(total - 2*r)),
+                      error + size * (total - 2*r), indices + tuple(group))
+            if k not in best or option < best[k]:
+                best[k] = option
+
+    if needed in best:
+        extra = list(best[needed][2])
+    else:
+        # Some ties must split (e.g. three equal groups). Break ties by fold order.
+        extra = np.argsort(-rem, kind="stable")[:needed]
+    base[extra] += 1
+    return base
+
+
 def plot_recurrence(
     csv_path: Path,
     output_path: Path,
@@ -176,22 +214,7 @@ def plot_recurrence(
 
     validate_columns(df, ["number_of_folds", metric], csv_path)
 
-    percentage_column = {
-        "unique_vessels": "percentage_of_unique_vessels",
-        "passage_events": "percentage_of_passage_events",
-    }[metric]
-
-    if show_percentages:
-        validate_columns(df, [percentage_column], csv_path)
-
-    plot_df = (
-        df[
-            ["number_of_folds", metric]
-            + ([percentage_column] if show_percentages else [])
-        ]
-        .copy()
-        .sort_values("number_of_folds")
-    )
+    plot_df = df[["number_of_folds", metric]].copy().sort_values("number_of_folds")
 
     # Ensure that omitted zero-count recurrence categories still appear.
     maximum_fold = max(10, int(plot_df["number_of_folds"].max()))
@@ -221,7 +244,7 @@ def plot_recurrence(
         ax.set_title(title)
 
     if show_percentages:
-        percentages = plot_df[percentage_column].to_numpy()
+        percentages = _percentage_tenths(y) / 10
         vertical_offset = max(y.max() * 0.012, 0.4)
         for bar, count, percentage in zip(bars, y, percentages):
             if count <= 0:
@@ -234,7 +257,8 @@ def plot_recurrence(
                 va="bottom",
                 fontsize=bar_label_font_size,
             )
-        ax.margins(y=0.10)
+        if y.max() > 0:
+            ax.set_ylim(top=1.10 * y.max())
 
     output_path = prepare_output_path(output_path)
     fig.savefig(output_path, dpi=dpi)
