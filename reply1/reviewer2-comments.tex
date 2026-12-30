@@ -1,4 +1,4 @@
-\Needspace{10\baselineskip}
+%\Needspace{10\baselineskip}
 \section{Responses to reviewer 2}
 \label{sec:responses-reviewer2}
 
@@ -7,7 +7,7 @@
 \response{We thank the reviewer for the positive assessment of our work and for recognizing the relevance of the dataset to the research community. We appreciate the constructive suggestions, which have helped us clarify the capabilities and limitations of the released dataset and improve the manuscript.}
 
 \begin{enumerate}
-  \Needspace{5\baselineskip}
+  %\Needspace{5\baselineskip}
 
   \item \reviewercomment{The dataset primarily supports the work presented in [22] and, as such, provides the features employed in that study. Although additional features may be derived through temporal or spatial transformations, the dataset has certain inherent limitations that I encourage the authors to explicitly acknowledge and discuss:}
 
@@ -32,25 +32,25 @@
     \response{We agree with the reviewer and have expanded the ``Usage Notes'' section to explicitly acknowledge that the released band-energy features preserve the spatial distribution of spectral energy but discard the relative spectral phase information between DAS channels. We have clarified the resulting limitations for the direct application of coherent beamforming and conventional frequency--wavenumber analysis.}
 
   \end{enumerate}
-  \Needspace{5\baselineskip}
+  %\Needspace{5\baselineskip}
 
   \item \reviewercomment{While the authors acknowledge the positional uncertainty associated with AIS interpolation, another source of labeling uncertainty is the potential presence of vessels that do not transmit AIS information. Such vessels may generate detectable acoustic signatures while the corresponding samples are labeled as having no nearby vessels. This limitation is particularly relevant in the context of submarine cable protection, where non-cooperative vessels may be of particular interest. I recommend explicitly addressing this issue and its potential implications for the reliability of the ground-truth labels and the evaluation of vessel detection algorithms.}
 
   \response{We thank the reviewer for highlighting this additional source of labeling uncertainty. We have expanded the ``Data Synchronization and Labeling'' subsection to explicitly discuss the potential presence of vessels that do not transmit AIS information and its implications for both vessel detection and distance estimation. In particular, we acknowledge that correct detections of such vessels may be incorrectly penalized as false alarms and that the AIS-derived minimum vessel-to-cable distance may be overestimated. We have also emphasized the relevance of this limitation to submarine cable protection and clarified that its impact cannot be quantified without an independent source of vessel positioning information. Additionally, we have revised the description of the distance labels in the \textit{Data Records} section to explicitly refer to the closest AIS-reported vessel.}
 
-  \Needspace{5\baselineskip}
+  %\Needspace{5\baselineskip}
 
   \item \reviewercomment{In the right-hand panel of Figure 7, the reported percentages sum to 100.2\%. Although this is presumably due to rounding, I recommend adjusting the numerical presentation to avoid this apparent inconsistency.}
 
   \response{We thank the reviewer for pointing this out. The discrepancy was indeed due to independently rounding the individual percentages to one decimal place. We have applied a constrained rounding procedure to the annotations in Figure~7(b) to ensure that the displayed percentages sum to exactly $100.0\%$, without modifying the underlying vessel counts.}
 
-  \Needspace{5\baselineskip}
+  %\Needspace{5\baselineskip}
 
   \item \reviewercomment{Subsection 4.4 (Baseline Validation Results) reports results previously presented in [22]. While baseline performance metrics are valuable for prospective users of the dataset, I recommend substantially shortening this subsection to avoid unnecessary duplication of previously published material. A concise summary or a baseline performance table, accompanied by a reference to [22] for the detailed methodology and evaluation, should be sufficient.}
 
   \response{We agree with the reviewer and have substantially shortened the ``Baseline Validation Results'' subsection, reducing its explanatory text by approximately 35\%. We have condensed the description of the evaluation metrics and the discussion of the numerical results, while retaining the baseline performance table and a brief interpretation of the results to support prospective dataset users. We have also explicitly referred readers to our previously published study for the detailed methodology and experimental evaluation.}
 
-  \Needspace{5\baselineskip}
+  %\Needspace{5\baselineskip}
 
   \item \reviewercomment{A minor editorial comment: the attribution statement at the top of page 5, “(reproduced from [22], Fig. 1, under the Creative Commons Attribution 4.0 International License),” is redundant and may be removed, as the same attribution is already provided in the caption of Figure 1.}
 

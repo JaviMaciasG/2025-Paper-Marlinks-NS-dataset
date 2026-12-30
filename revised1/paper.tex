@@ -360,7 +360,7 @@ Finally, to give an idea on the distribution of vessel types, Fig.~\ref{fig:pian
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{strain-silence+spectrum-v3-trimmed.png}
-  \caption{(a) Filtered strain signal when no AIS-reported vessel is nearby the cable sensed at $15.4\,km$ in the time interval of the right red dashed square in Fig.~\ref{fig:energy-dt-map}.c. (b) Filtered strain data as a function of time and distance corresponding to the right red dashed square in Fig.~\ref{fig:energy-dt-map}.c, time synchronized with Fig.~\ref{fig:strain-silence}.a. (c) Long-term averaged strain power spectrum (in dB) for AIS-reported vessels closer than $1{,}000\,m$ to the cable. (d) Corresponding spectrum with no AIS-reported vessels closer than $3{,}000\,m$ to the cable. (e)~Superposition of both spectra on an expanded scale.
+  \caption{(a) Filtered strain signal when no AIS-reported vessel is near the cable sensed at $15.4\,km$ in the time interval of the right red dashed square in Fig.~\ref{fig:energy-dt-map}.c. (b) Filtered strain data as a function of time and distance corresponding to the right red dashed square in Fig.~\ref{fig:energy-dt-map}.c, time synchronized with Fig.~\ref{fig:strain-silence}.a. (c) Long-term averaged strain power spectrum (in dB) for AIS-reported vessels closer than $1{,}000\,m$ to the cable. (d) Corresponding spectrum with no AIS-reported vessels closer than $3{,}000\,m$ to the cable. (e)~Superposition of both spectra on an expanded scale.
 % (c) Long term averaged strain power spectrum plots (expressed in dBs) for strain measurements for vessels closer than $1{,}000\,m$ to the cable (\textcolor{darkgreen}{\textrm{Vessels 1000m}} trace), and no vessels closer than $3{,}000\,m$ (\textcolor{darkbrown}{\textrm{Noise 3000m}} trace).
 }
   \label{fig:strain-silence}
@@ -477,7 +477,7 @@ Three sensors (indices 59, 60, and 61 in the \texttt{X} array) consistently exhi
   \begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
   \textbf{Component} & \textbf{Description} & \textbf{Dimensions} \\ \midrule
   \texttt{X} & 3D array of energy-band features per channel & $74{,}771 \times 250 \times 100$ \\
-  \texttt{y} & Closest distance from the cable to any vessel [m] & $74{,}771$ \\
+  \texttt{y} & Minimum distance from the cable to any vessel [m] & $74{,}771$ \\
   \texttt{datetimes} & UTC timestamps (formatted as \texttt{\%Y-\%m-\%d \%H:\%M:\%S\%z} following Python’s \texttt{strftime} format-code conventions) for each 10-s window & $74{,}771$ \\
     \texttt{ship\_info} & AIS metadata for the vessel used to generate \texttt{y} labels &  \\
     & Vessel type & $74{,}771$ \\
@@ -503,7 +503,7 @@ We carried out the initial technical validation by applying an XGBoost ML algori
 
 The objective functions in the baseline XGBoost models are binary cross-entropy for classification and mean squared error for regression. We used gradient boosted trees, a learning rate $\eta = 0.05$, and a maximum tree depth of 10, with 500 boosting rounds.
 
-Our experimental approach is based on a rigorous $k$-fold cross-validation strategy, in which the dataset is divided into $k$ equal parts (folds). A model is trained on $k-1$ folds and tested on the remaining one, repeating this process $k$ times so that each fold serves once as test data. The final performance metric is the average of the $k$ test results, giving a more reliable estimate of the model's performance, while keeping a strict separation between training and testing data. In our case, each fold corresponds to 1 full day of data, so that $k=10$ and the cross-validation is day-wise based. The available source code at the \href{https://github.com/UAH-PSI/das-vessel-detection}{companion GitHub repository} also promotes the use of the cross-validation strategy.
+Our experimental approach is based on a rigorous $k$-fold cross-validation strategy, in which the dataset is divided into $k$ non-overlapping subsets (folds). A model is trained on $k-1$ folds and tested on the remaining one, repeating this process $k$ times so that each fold serves once as test data. The final performance metric is the average of the $k$ test results, giving a more reliable estimate of the model's performance, while keeping a strict separation between training and testing data. In our case, each fold corresponds to 1 full day of data, so that $k=10$ and the cross-validation is day-wise based. The available source code at the \href{https://github.com/UAH-PSI/das-vessel-detection}{companion GitHub repository} also promotes the use of the cross-validation strategy.
 
 The vessel detection task was set with a distance threshold of $1{,}000\,m$, and the vessel-to-cable distance estimation task evaluated two cases: unrestricted distance estimation, and distance estimation for vessels closer than $1{,}000\,m$ to the cable.
 
@@ -545,7 +545,7 @@ These results indicate that the day-wise partitioning is effectively passage-dis
 
 To complement the maritime-traffic characterization, we examined the environmental conditions covered by the ten day-wise folds. Historical marine and meteorological data were retrieved through the Stormglass API at several query locations covering the monitored region. The variables considered were wave height, wave period, wind speed, water temperature, precipitation, and current speed. Fig.~\ref{fig:meteorological_ranges} shows the daily ranges at the closest location to the monitored region. Variables identified by the \texttt{sg} source correspond to the Stormglass aggregate source, whereas those identified by \texttt{noaa} correspond to NOAA-source values returned through the same API.
 
-Under the applicable data-use conditions, the original time-resolved StormGlass API responses cannot be publicly redistributed. We therefore release the derived file \texttt{meteorological\_daily\_summary.csv}, which contains, for each UTC day, the minimum and maximum values of the six variables shown in Fig.~\ref{fig:meteorological_ranges}. These summaries are intended to document the environmental conditions represented in each fold, rather than to provide a replacement for the original meteorological data feed.
+Under the applicable data-use conditions, the original time-resolved StormGlass API responses cannot be publicly redistributed. We therefore release the derived file \path{meteorological_daily_summary.csv}, which contains, for each UTC day, the minimum and maximum values of the six variables shown in Fig.~\ref{fig:meteorological_ranges}. These summaries are intended to document the environmental conditions represented in each fold, rather than to provide a replacement for the original meteorological data feed.
 
 \begin{figure}[htbp]
     \centering
