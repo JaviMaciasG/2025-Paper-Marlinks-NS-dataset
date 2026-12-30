@@ -17,6 +17,14 @@ while [ "$#" -gt 0 ]; do
     esac
  done
 [[ "$cover" = 0 || "$cover" = 1 ]] || fail 'COVER must be 0 or 1'
+# Check before compiling anything, and only for targets that require PDF merging.
+if [ "$command" = bundle ] || { [ "$command" = check-tools ] && [ "$need_merge" = 1 ]; }; then
+    command -v pdftk >/dev/null 2>&1 || fail 'The pdftk command was not found in PATH.
+It is required to merge the response letters with the marked-up manuscript while preserving internal PDF links.
+On Debian or Ubuntu, install it with: sudo apt install pdftk-java
+If already installed, ensure pdftk is in PATH. Then rerun the original command.'
+fi
+
 compile() {
     local directory=$1 name=$2 bib=${3:-1} inside=${4:-0} source out=. log
     source=$name.tex
@@ -140,7 +148,6 @@ case "$command" in
         require bash make cmp awk sed find mktemp zip latexmk pdflatex bibtex kpsewhich
         [ "$need_diff" = 0 ] || require latexpand latexdiff
         for name in IEEEtran.cls IEEEtran.bst; do [ -n "$(kpsewhich "$name")" ] || fail "Missing TeX package: $name"; done
-        if [ "$need_merge" = 1 ]; then command -v pdfunite >/dev/null 2>&1 || command -v gs >/dev/null 2>&1 || fail 'Bundles require pdfunite or gs'; fi
         printf 'Required tools are available.\n';;
     paper) lock "$stage"; compile "$stage" paper;;
     snapshot)
@@ -168,12 +175,8 @@ case "$command" in
         for name in "${letters[@]}"; do
             compile "$stage" "$name"
             temporary=$stage/build/$name-with-diff.tmp.pdf
-            if command -v pdfunite >/dev/null 2>&1; then
-                pdfunite "${prefix[@]}" "$stage/$name.pdf" "$revision_directory/paper-diff.pdf" "$temporary"
-            else
-                require gs
-                gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite "-sOutputFile=$temporary" "${prefix[@]}" "$stage/$name.pdf" "$revision_directory/paper-diff.pdf"
-            fi
+            pdftk "${prefix[@]}" "$stage/$name.pdf" "$revision_directory/paper-diff.pdf" \
+                cat output "$temporary" dont_ask
             mv -- "$temporary" "$stage/$name-with-diff.pdf"
         done;;
     zip) archive;; clean) clean_outputs 0;; distclean) clean_outputs 1;;
