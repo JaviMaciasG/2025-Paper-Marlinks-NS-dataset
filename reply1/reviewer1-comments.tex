@@ -11,7 +11,6 @@
 
   \item \reviewercomment{There are other papers, with datasets, that might be worth referring too (they are somewhat smaller than the datasets in Table 1):}
 
-
   \begin{enumerate}[label=\alph*.]
 
     \item \reviewercomment{Tracking ships with submarine cables: Unsupervised arrival time detection and event localization using distributed acoustic sensing, 2026, Thiem, Vaupel, Wienecke, Eidsvik, Taweesintananon, Landrø, DOI: \url{https://doi.org/10.1121/10.0043844}}
@@ -27,45 +26,38 @@
 
   \item \reviewercomment{Page 2 second paragraph starts with ‘It’, please be more specific. I assume the authors are still referring to DAShip?}
 
-  \response{The reviewer is correct, we are sorry for the implicit mention. We have explicitly identified DAShip at the beginning of the paragraph in the Background \& Summary section to remove any ambiguity.}
+  \response{The reviewer is correct. We have explicitly identified DAShip at the beginning of the paragraph in the Background \& Summary section to remove any ambiguity.}
   \Needspace{5\baselineskip}
 
   \item \reviewercomment{Why is the preprocessing of the acoustic signal excluded from the figure? There should be a reference to where it is described, either in the figure itself or in the figure caption.}
 
 
-  \response{We thank the reviewer for this suggestion. The acoustic
-    signal preprocessing operations are included in the block labeled
-    ``DAS preprocessing stage'' in Fig.~1. We have revised the figure
-    caption to include explicit references to the sections describing
-    each processing stage, including DAS preprocessing (Section~2.2).}
+        \response{We thank the reviewer for this suggestion. The acoustic signal preprocessing operations are included in the block labeled ``DAS preprocessing stage'' in Fig.~1. The revised caption links each processing stage to its corresponding subsection, including ``DAS Preprocessing''.}
 
   \Needspace{5\baselineskip}
 
   \item \reviewercomment{In section 2.1, it is stated that: ``The interrogator is located off-shore and employs…'' this does not agree with Fig. 2, is it off-shore or on-shore?}
 
-  \response{We confirm that the DAS interrogator is located at an
-    offshore wind farm installation. To avoid any ambiguity, we have
-    clarified its location both in Section~2.1 and in the caption of
-    Fig.~2.}
+  \response{We confirm that the DAS interrogator is located at an offshore wind farm installation. To avoid any ambiguity, we have clarified its location both in the ``DAS interrogator: Acquisition Method and Setup'' subsection, and in the caption of Fig.~2.}
 
   \Needspace{5\baselineskip}
 
   \item \reviewercomment{What spatial sampling has been used? I cannot find it in the manuscript, but in the description of the dataset online it says that it is equal to the gauge length (10.24 m). This should also be stated in the manuscript.}
 
-  \response{We thank the reviewer for pointing this out. The spatial sampling interval (channel spacing) was equal to the gauge length, both being 10.21\,m, as specified in the Zenodo dataset description. We have explicitly stated both acquisition parameters in Section~2.1 and revised the corresponding wording in Section~2.6 to clarify that their equality is a characteristic of the acquisition configuration. We have also corrected a typographical error in the abstract, where the fiber segment length was incorrectly reported as $2{,}554\,m$ instead of $2{,}553\,m$.}
+  \response{We thank the reviewer for pointing this out. The spatial sampling interval (channel spacing) was equal to the gauge length, both being 10.21\,m, as specified in the Zenodo dataset description. We have explicitly stated both acquisition parameters in the ``DAS interrogator: Acquisition Method and Setup'' subsection, and revised the corresponding wording in the ``Feature Extraction'' subsection to clarify that their equality is a characteristic of the acquisition configuration. We have also corrected a typographical error in the abstract, where the fiber segment length was incorrectly reported as $2{,}554\,m$ instead of $2{,}553\,m$.}
 
   \Needspace{5\baselineskip}
 
   \item \reviewercomment{The text above section 2.2 is duplicate from that in Fig. 2 and can be removed.}
 
-  \response{We thank the reviewer for pointing out this duplication, and sorry for the oversight. We have removed the redundant text immediately preceding Section~2.2, retaining the attribution and licensing information in the caption of Fig.~2.}
+  \response{We thank the reviewer for pointing out this duplication. We have removed the redundant text immediately preceding the ``DAS Preprocessing'' subsection, retaining the attribution and licensing information in the caption of Fig.~2.}
 
   \Needspace{5\baselineskip}
 
 
   \item \reviewercomment{The order of the figures should align with the text. Fig. 1 and 2 is in order, but then Fig. 3 and 4 are skipped and Fig . 5 and 6 are referred to next (in section 2.2). Please fix the order.}
 
-  \response{We thank the reviewer for pointing out this issue. The original order arose because Figs.~5 and~6 illustrate both the strain signals obtained after DAS preprocessing and the results of subsequent spectral analysis and feature extraction. Consequently, their first two panels were initially referenced in Section~2.2, where DAS preprocessing is described. We have replaced these figure references with a forward reference to Section~2.6 (Feature Extraction), where both figures are now introduced, ensuring that all figures are referenced in numerical order throughout the manuscript.}
+  \response{We thank the reviewer for pointing out this issue. The original order arose because Figs.~5 and~6 illustrate both the strain signals obtained after DAS preprocessing and the results of subsequent spectral analysis and feature extraction. Consequently, their first two panels were initially referenced in the ``DAS Preprocessing'' subsection. We have replaced these figure references with a forward reference to the ``Feature Extraction'' subsection, where both figures are now introduced. All figures are now first cited in numerical order in the main text.}
 
   \Needspace{5\baselineskip}
 
@@ -79,8 +71,7 @@
 
   \item \reviewercomment{In Figure 4, can the authors state what the minimum distance refers to? I assume it is minimum distance from ships to the fiber cable?}
 
-  \response{The reviewer's interpretation is correct, thank you for pointing out this possible misunderstanding. We have changed the vertical axis label in Fig.~4 from ``Distance (m)'' to ``Minimum vessel-to-cable distance (m)'', as well as the corresponding text in Section~2.5, to explicitly state that the quantity represented is the minimum vessel-to-cable distance.}
-
+  \response{The reviewer's interpretation is correct. We have changed the vertical axis label in Fig.~4 from ``Distance (m)'' to ``Minimum vessel-to-cable distance (m)'' and clarified the same quantity in the figure caption and the ``ML Tasks and Data Balance Considerations'' subsection.}
 
   \Needspace{5\baselineskip}
 
