@@ -1,7 +1,7 @@
 MANUSCRIPTS := original $(sort $(wildcard revised[0-9]*))
 REPLIES := $(sort $(wildcard reply[0-9]*))
 STAGES := $(MANUSCRIPTS) $(REPLIES)
-.PHONY: git-init github-init current status submission update-project update-template all docs help check-tools init-project new-round remove-round restore-round add-reviewer remove-reviewer info-reviewer zip clean distclean test bundle $(STAGES)
+.PHONY: git-init github-init current status submission scientific-data update-project update-template all docs help check-tools init-project new-round remove-round restore-round add-reviewer remove-reviewer info-reviewer zip clean distclean test bundle $(STAGES)
 all: $(STAGES)
 
 DOC_SUPPORT := support/docs.sh support/docs.lua support/docs-header.tex support/common.sh support/latexmkrc
@@ -22,6 +22,7 @@ help:
 	 '  status           Show rounds, outputs, TODOs, and local Git information' \
 	 '  git-init         Preview sources and confirm the initial Git commit' \
 	 '  github-init      Create/connect SSH origin; optional REPO=owner/name VISIBILITY=public' \
+	 '  scientific-data  Export the latest revision to submission/ (optional ROUND=N)' \
 	 '  submission       Prepare latest submission; optional ROUND=N COVER=1' \
 	 '  update-project   Preview author update: DEST=path; APPLY=1 applies' \
 	 '  update-template  Preview update from FROM=template-path; APPLY=1 applies' \
@@ -55,6 +56,9 @@ clean distclean:
 	@$(BASH_CMD) support/docs.sh $@
 test:
 	@$(BASH_CMD) tests/run.sh
+
+scientific-data:
+	@$(BASH_CMD) support/build.sh scientific-data --round "$(ROUND)"
 
 current status submission:
 	+@$(BASH_CMD) support/workflow.sh $@ --round "$(ROUND)" $(if $(filter undefined,$(origin COVER)),,--cover "$(COVER)")

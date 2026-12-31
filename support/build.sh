@@ -5,12 +5,12 @@ setup_traps
 stage=$(pwd -P)
 command=${1:-}; [ "$#" -gt 0 ] && shift
 baseline= revision= cover=0 internal=0 need_diff=0 need_merge=0
-destination=
+destination= round=
 letters=()
 while [ "$#" -gt 0 ]; do
     case "$1" in
-        --baseline|--revision|--cover|--dest) option=$1; [ "$#" -ge 2 ] || fail "Missing value for $1"; value=$2; shift 2
-            case "$option" in --baseline) baseline=$value;; --revision) revision=$value;; --cover) cover=$value;; --dest) destination=$value;; esac;;
+        --baseline|--revision|--cover|--dest|--round) option=$1; [ "$#" -ge 2 ] || fail "Missing value for $1"; value=$2; shift 2
+            case "$option" in --baseline) baseline=$value;; --revision) revision=$value;; --cover) cover=$value;; --dest) destination=$value;; --round) round=$value;; esac;;
         --diff) need_diff=1; shift;; --merge) need_diff=1; need_merge=1; shift;;
         --letters) shift; while [ "$#" -gt 0 ]; do letters+=("$1"); shift; done;;
         *) fail "Unknown option: $1";;
@@ -149,6 +149,19 @@ case "$command" in
         [ "$need_diff" = 0 ] || require latexpand latexdiff
         for name in IEEEtran.cls IEEEtran.bst; do [ -n "$(kpsewhich "$name")" ] || fail "Missing TeX package: $name"; done
         printf 'Required tools are available.\n';;
+    scientific-data)
+        if [ "$stage" = "$TEMPLATE_ROOT" ]; then
+            active_rounds
+            round=${round:-$LATEST_ROUND}
+            positive "$round"
+            case " ${ACTIVE_ROUNDS[*]} " in *" $round "*) ;; *) fail "No active round $round";; esac
+            stage=$TEMPLATE_ROOT/revised$round
+        fi
+        require python3 latexpand
+        lock "$stage"
+        compile "$stage" paper
+        expand_paper "$stage"
+        (cd -- "$stage" && python3 "$TEMPLATE_SUPPORT/scientific-data.py");;
     paper) lock "$stage"; compile "$stage" paper;;
     snapshot)
         [ -n "$destination" ] || fail 'Set a snapshot destination'
