@@ -265,16 +265,7 @@ The submarine fiber-optic cable was interrogated using a phase-sensitive Optical
 The DAS data were recorded during a ten-day acquisition campaign from 16 to 25 June 2023 using an Alcatel OptoDAS interrogator~\cite{OptoDAS} connected to a $28\,km$ ocean-bottom fiber-optic cable originally deployed for power cable monitoring. The cable lies buried between $1.4-7.2\,m$ below the seafloor, offshore Zeebrugge (Belgium) in the North Sea, as shown in Fig.~\ref{fig:geographical-location}. The interrogator is located at an offshore wind farm installation and employs optical pulse-compression reflectometry, which enables distributed vibration sensing over tens of kilometers with meter-scale spatial sampling, while mitigating fading effects due to low-intensity points in the Rayleigh pattern \cite{gabai2016sensitivity, Zou_2015, Waagaard_2021}. The interrogator was configured with a gauge length of $L=10.21\,m$ and an equal spatial sampling interval (channel spacing) of $\Delta x=10.21\,m$, providing $2{,}774$ raw spatial channels. The raw differential phase-rate signals were sampled at $f_s=3{,}125\,Hz$.
 \begin{figure*}[hbtp]
   \centering
-  \mysubfigure{0.292\textwidth}{Regional map.}{area-location-map-google-earth-trimmed.png}
-  \label{fig:regional-map}
-  ~%add desired spacing between images, e. g. ~, \quad, \qquad,
-  % \hfill etc.
-  % (or a blank line to force the subfigure onto a new line)
-  \mysubfigure{0.290\textwidth}{Local map showing cable (red line).}{local-map-google-earth.png}
-  \label{fig:local-map}
-  ~
-  \mysubfigure{0.378\textwidth}{Local map showing cable (red line) and  bathymetry.}{E4_2022_mean-ocean-paper-trimmed.png}
-  \label{fig:bathymetry-map}
+  \includegraphics[width=\textwidth]{map-all-trimmed.png}
   %\caption{General location and bathymetry (cable location has been displaced for security considerations), from~\cite{RamirezTorres2026VesselDAS}.}
   \caption{General location and bathymetry (cable location has been displaced for security considerations). The DAS interrogator is located at the offshore end of the cable. Reproduced from~\cite{RamirezTorres2026VesselDAS}, Fig. 1, under the Creative Commons Attribution 4.0 International License.}
   \label{fig:geographical-location}
@@ -518,18 +509,7 @@ Traffic was approximately balanced between two opposite travel directions, with 
 Most vessel identities were transient during the observation campaign, as shown by their distribution across the day-wise folds in Fig.~\ref{fig:traffic-characterization}.b. Of the 565 MMSIs, 322 occurred on one day and 198 on exactly two days; thus, $92.0\%$ were present in no more than two daily folds. Among the 198 identities appearing on exactly two days, 192 generated only one passage on each day. For 189 of the 192 cases, the second passage occurred in the opposite traffic direction. These paired passages were separated by a median of $40.4\,h$ and differed in lateral crossing position by a median of approximately $311\,m$ (see distribution in Fig.~\ref{fig:traffic-characterization}.a). The identity recurrence observed between folds therefore primarily represents distinct outward and return passages rather than repeated measurements of equivalent traffic events.
 
 \begin{figure*}[t]
-    \centering
-    \begin{minipage}[t]{0.495\textwidth}
-        \raggedright{\footnotesize (a)}\par\vspace{0.2em}
-        \centering
-        \includegraphics[width=\linewidth]{./north_vessel_stats/src/traffic_directional_lane_offsets.png}
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[t]{0.495\textwidth}
-        \raggedright{\footnotesize (b)}\par\vspace{0.2em}
-        \centering
-        \includegraphics[width=\linewidth]{./north_vessel_stats/src/traffic_vessel_recurrence_by_fold_count-v2.png}
-    \end{minipage}
+  \centering  \includegraphics[width=\linewidth]{./north_vessel_stats/src/traffic-all-trimmed.png}
     \caption{Directional traffic structure and recurrence of vessel identities across the day-wise folds: (a) Distribution of the lateral crossing positions of the 1,033 reconstructed passage events, separated according to the two dominant travel directions. %Crossing positions were measured at a fixed reference transect approximately perpendicular to the dominant traffic direction and expressed relative to an arbitrary anonymized origin; therefore, they do not disclose absolute vessel positions.
       (b) Distribution of the 565 unique vessel identities according to the number of day-wise folds in which each MMSI was observed.% Percentages are relative to all 565 identities. Most identities occurred in only one (57.0\%) or two (35.0\%) folds.
     }
