@@ -29,7 +29,7 @@ compile() {
     local directory=$1 name=$2 bib=${3:-1} inside=${4:-0} source out=. log
     source=$name.tex
     local options=()
-    [ -f "$directory/$source" ] || source=build/$name.tex
+    if [ "$inside" = 1 ] || [ ! -f "$directory/$source" ]; then source=build/$name.tex; fi
     [ -f "$directory/$source" ] || fail "Missing document source: $directory/$name.tex"
     require latexmk pdflatex
     if [ "$bib" = 0 ]; then options+=('-bibtex-'); else require bibtex; fi
@@ -187,8 +187,16 @@ case "$command" in
         fi
         for name in "${letters[@]}"; do
             compile "$stage" "$name"
+            # Give the bundled letter its own job name, PDF and auxiliary files.
+            wrapper=$stage/build/$name-bundle.tex
+            {
+                printf '%s\n' '\def\ReplyWithDiff{1}'
+                printf '\\input{%s.tex}\n' "$name"
+            } > "$wrapper.tmp"
+            update_file "$wrapper.tmp" "$wrapper"
+            compile "$stage" "$name-bundle" 1 1
             temporary=$stage/build/$name-with-diff.tmp.pdf
-            pdftk "${prefix[@]}" "$stage/$name.pdf" "$revision_directory/paper-diff.pdf" \
+            pdftk "${prefix[@]}" "$stage/build/$name-bundle.pdf" "$revision_directory/paper-diff.pdf" \
                 cat output "$temporary" dont_ask
             mv -- "$temporary" "$stage/$name-with-diff.pdf"
         done;;

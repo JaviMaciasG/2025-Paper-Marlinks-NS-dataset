@@ -8,5 +8,9 @@ In this document we detail our point-to-point responses to the revision comments
 The reviewer comments are included literally as received in the editor message \reviewercomment{in italics}, and our responses are written \textbf{in bold face}.
 
 In addition to the responses to \ReplyAudience{}, we also generated a document stating the differences with respect to the previous submission, in which all the applied changes have been highlighted.
-This document is appended after the responses in the rebuttal+diff bundle.
+\ifdefined\ReplyWithDiff
+    This document is appended after the responses in the rebuttal+diff bundle.
+\else
+    This document is provided separately as a related manuscript file.
+\fi
 It has been generated automatically with a comparison tool, and it shows text removed (in strike-through red font, \DIFdelFL{as in this text}) and text added (in underlined blue font, \DIFaddFL{as in this text}). The purpose of the comparison document is providing the reviewers with quantitative and qualitative information on the amount of changes carried out in the revision, while the most important information on them is provided in the detailed responses below.
